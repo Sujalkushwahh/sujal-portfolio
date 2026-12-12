@@ -62,9 +62,59 @@
     iframe.focus();
   }
 
+  /* Pop-up player: shorts and motion (buttons marked data-lightbox) open
+     large, centred on a dark background, with a Full screen button. */
+  var box = document.querySelector(".lightbox");
+  var boxFrame = box && box.querySelector(".lightbox__frame");
+  var boxTitle = box && box.querySelector(".lightbox__title");
+  var fsButton = box && box.querySelector(".lightbox__fs");
+
+  function ratioOf(button) {
+    var frame = button.closest(".frame");
+    if (frame.classList.contains("frame--letterbox")) return [16, 9];
+    var m = (frame.style.getPropertyValue("--ratio") || "9/16").match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/);
+    return m ? [parseFloat(m[1]), parseFloat(m[2])] : [9, 16];
+  }
+
+  function openLightbox(button) {
+    var src = embedUrl(button.dataset.platform, button.dataset.id);
+    if (!box || !box.showModal || !src) return false;
+    stopCurrent();
+    var r = ratioOf(button);
+    boxFrame.style.setProperty("--ratio", r[0] + "/" + r[1]);
+    boxFrame.style.setProperty("--r", r[0] / r[1]);
+    var iframe = document.createElement("iframe");
+    iframe.src = src;
+    iframe.title = button.dataset.title || "Video";
+    iframe.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    boxFrame.replaceChildren(iframe);
+    boxTitle.textContent = button.dataset.title || "";
+    box.showModal();
+    return true;
+  }
+
+  if (box) {
+    // Hide "Full screen" where the browser can't do it (iPhone): the player's own button works there.
+    var canFs = boxFrame.requestFullscreen || boxFrame.webkitRequestFullscreen;
+    if (!canFs) fsButton.hidden = true;
+    fsButton.addEventListener("click", function () {
+      var req = boxFrame.requestFullscreen || boxFrame.webkitRequestFullscreen;
+      if (req) req.call(boxFrame);
+    });
+    box.querySelector(".lightbox__close").addEventListener("click", function () { box.close(); });
+    // Click on the dark area around the video closes it.
+    box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
+    // Closing (button, Esc or outside click) stops the video.
+    box.addEventListener("close", function () { boxFrame.replaceChildren(); });
+  }
+
   document.addEventListener("click", function (event) {
     var button = event.target.closest(".play");
-    if (button) play(button);
+    if (!button) return;
+    if (button.hasAttribute("data-lightbox") && openLightbox(button)) return;
+    play(button);
   });
 
   /* ---------- 2. Copy email ---------- */
