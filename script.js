@@ -62,7 +62,7 @@
     iframe.focus();
   }
 
-  /* Pop-up player: shorts and motion (buttons marked data-lightbox) open
+  /* Pop-up player: every video (buttons marked data-lightbox) opens
      large, centred on a dark background, with a Full screen button. */
   var box = document.querySelector(".lightbox");
   var boxFrame = box && box.querySelector(".lightbox__frame");
