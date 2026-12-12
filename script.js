@@ -1,12 +1,15 @@
 /* ==========================================================
    Sujal Kushwah — portfolio behaviour
    All page text lives in index.html (look for "EDIT:").
-   This file only does four small jobs:
+   This file does a few small jobs:
      1. Swaps a thumbnail for the real player when Play is clicked
         (so no video player loads until someone asks for it).
      2. Copies the email address to the clipboard.
      3. Fades section items in on scroll (skipped for reduced motion).
      4. Runs the timecode on the hero's editing timeline.
+     5. Plays silent preview loops on cards (data-preview).
+     6. Shows a "Play" label that follows the cursor on laptops.
+     7. Shows sticky Email / Resume buttons on phones.
    ========================================================== */
 
 (function () {
@@ -91,8 +94,20 @@
     iframe.referrerPolicy = "strict-origin-when-cross-origin";
     boxFrame.replaceChildren(iframe);
     boxTitle.textContent = button.dataset.title || "";
-    box.showModal();
+    current = playlist.indexOf(button);
+    if (boxCount) boxCount.textContent = (current + 1) + " / " + playlist.length;
+    stopAllPreviews();
+    if (!box.open) box.showModal();
     return true;
+  }
+
+  // Previous / Next move through every video on the page, in page order.
+  var playlist = Array.prototype.slice.call(document.querySelectorAll(".play[data-lightbox]"));
+  var current = -1;
+  var boxCount = box && box.querySelector(".lightbox__count");
+  function step(delta) {
+    if (current < 0 || !playlist.length) return;
+    openLightbox(playlist[(current + delta + playlist.length) % playlist.length]);
   }
 
   if (box) {
@@ -107,7 +122,17 @@
     // Click on the dark area around the video closes it.
     box.addEventListener("click", function (e) { if (e.target === box) box.close(); });
     // Closing (button, Esc or outside click) stops the video.
-    box.addEventListener("close", function () { boxFrame.replaceChildren(); });
+    box.querySelector(".lightbox__prev").addEventListener("click", function () { step(-1); });
+    box.querySelector(".lightbox__next").addEventListener("click", function () { step(1); });
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+    });
+    box.addEventListener("close", function () {
+      boxFrame.replaceChildren();
+      // Return focus to the card of the last video watched.
+      if (playlist[current]) playlist[current].focus({ preventScroll: true });
+    });
   }
 
   document.addEventListener("click", function (event) {
@@ -211,5 +236,90 @@
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
+  }
+
+  /* ---------- 5. Silent preview loops ----------
+     Cards with data-preview play a short muted loop: on hover (laptop) or
+     when mostly on screen (phone). Skipped for reduced motion and data saver. */
+  function stopAllPreviews() {
+    document.querySelectorAll(".frame.is-previewing").forEach(stopPreview);
+  }
+  function startPreview(frame) {
+    if (frame.classList.contains("is-playing") || (box && box.open)) return;
+    var media = frame.querySelector(".frame__media");
+    var v = media.querySelector(".frame__preview");
+    if (!v) {
+      v = document.createElement("video");
+      v.className = "frame__preview";
+      v.muted = true; v.loop = true; v.playsInline = true;
+      v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
+      v.preload = "auto";
+      v.src = frame.dataset.preview;
+      v.addEventListener("playing", function () { if (v.dataset.want === "1") frame.classList.add("is-previewing"); });
+      media.appendChild(v);
+    }
+    v.dataset.want = "1";
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+  function stopPreview(frame) {
+    frame.classList.remove("is-previewing");
+    var v = frame.querySelector(".frame__preview");
+    if (v) { v.dataset.want = "0"; v.pause(); }
+  }
+
+  var saveData = navigator.connection && navigator.connection.saveData;
+  var fineHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var previewFrames = document.querySelectorAll(".frame[data-preview]");
+  if (!reduceMotion && !saveData && previewFrames.length) {
+    if (fineHover) {
+      previewFrames.forEach(function (frame) {
+        var card = frame.closest(".card") || frame;
+        card.addEventListener("mouseenter", function () { startPreview(frame); });
+        card.addEventListener("mouseleave", function () { stopPreview(frame); });
+        card.addEventListener("focusin", function () { startPreview(frame); });
+        card.addEventListener("focusout", function () { stopPreview(frame); });
+      });
+    } else if ("IntersectionObserver" in window) {
+      var pio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) startPreview(e.target); else stopPreview(e.target);
+        });
+      }, { threshold: 0.6 });
+      previewFrames.forEach(function (f) { pio.observe(f); });
+    }
+  }
+
+  /* ---------- 6. "Play" label that follows the cursor (laptop/desktop) ---------- */
+  var label = document.querySelector(".cursor-label");
+  if (label && fineHover && !reduceMotion) {
+    document.documentElement.classList.add("has-cursor-label");
+    var tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    var move = function () {
+      x += (tx - x) * 0.25; y += (ty - y) * 0.25;
+      label.style.transform = "translate(" + x + "px," + y + "px) translate(-50%, -50%)";
+      raf = (Math.abs(tx - x) > 0.3 || Math.abs(ty - y) > 0.3) ? requestAnimationFrame(move) : 0;
+    };
+    document.addEventListener("pointermove", function (e) {
+      var over = e.target.closest && e.target.closest(".play");
+      tx = e.clientX; ty = e.clientY;
+      if (over && !label.classList.contains("is-on")) { x = tx; y = ty; }
+      label.classList.toggle("is-on", !!over);
+      if (!raf) raf = requestAnimationFrame(move);
+    }, { passive: true });
+    document.addEventListener("pointerleave", function () { label.classList.remove("is-on"); });
+    if (box) box.addEventListener("close", function () { label.classList.remove("is-on"); });
+  }
+
+  /* ---------- 7. Sticky contact bar on phones ----------
+     Appears once the hero buttons scroll away; hides again at the Contact section. */
+  var bar = document.querySelector(".mobile-cta");
+  var heroActions = document.querySelector(".hero .actions");
+  var contact = document.querySelector("#contact");
+  if (bar && heroActions && contact && "IntersectionObserver" in window) {
+    var heroVisible = true, contactVisible = false;
+    var update = function () { bar.classList.toggle("is-visible", !heroVisible && !contactVisible); };
+    new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting || e[0].boundingClientRect.top > 0; update(); }).observe(heroActions);
+    new IntersectionObserver(function (e) { contactVisible = e[0].isIntersecting; update(); }).observe(contact);
   }
 })();

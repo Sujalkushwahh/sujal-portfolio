@@ -714,7 +714,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
   position: relative;
   aspect-ratio: var(--ratio, 9/16);
   /* as big as the screen allows, keeping the video's shape */
-  width: min(96vw, calc((100dvh - 90px) * var(--r, .5625)));
+  width: min(96vw, calc((100dvh - 150px) * var(--r, .5625)));
   overflow: hidden;
   border-radius: var(--radius);
   background: #000;
@@ -722,6 +722,86 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .lightbox__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .lightbox__frame:fullscreen { width: 100%; height: 100%; border-radius: 0; aspect-ratio: auto; }
 .lightbox__frame:-webkit-full-screen { width: 100%; height: 100%; border-radius: 0; }
+
+/* Previous / Next under the pop-up player */
+.lightbox__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+}
+.lightbox__count { color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+
+/* ---------- Silent preview loops on video cards ---------- */
+.frame__preview {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .45s var(--ease);
+  pointer-events: none;
+}
+.frame.is-previewing .frame__preview { opacity: 1; }
+
+/* ---------- "Play" label that follows the cursor (desktop) ---------- */
+.cursor-label { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .cursor-label {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 70;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    pointer-events: none;
+    opacity: 0;
+    scale: .6;
+    transition: opacity .2s, scale .25s var(--ease);
+    will-change: transform;
+  }
+  .cursor-label.is-on { opacity: 1; scale: 1; }
+  .has-cursor-label .play { cursor: none; }
+  .has-cursor-label .play .play__icon { opacity: 0; transform: scale(.7); }
+}
+
+/* ---------- Sticky contact buttons on phones ---------- */
+.mobile-cta { display: none; }
+@media (max-width: 767px) {
+  .mobile-cta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 55;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: rgba(11, 11, 12, .9);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    transform: translateY(110%);
+    transition: transform .35s var(--ease);
+  }
+  .mobile-cta.is-visible { transform: none; }
+  .site-footer { padding-bottom: calc(28px + 72px + env(safe-area-inset-bottom)); }
+}
+
+/* ---------- "Worked with" strip (switched on in index.html when ready) ---------- */
+.clients { padding-top: 8px; }
+.clients__label { color: var(--muted); font-size: 0.75rem; letter-spacing: .14em; text-transform: uppercase; }
+.clients__list { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 12px; font-family: var(--font-display); font-size: 1.5rem; color: #cfcdc6; }
 
 /* ==========================================================
    ANIMATIONS
@@ -838,6 +918,11 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .frame__media img { transition: transform .7s var(--ease), filter .7s var(--ease); }
 .card:hover .frame__media img,
 .card:focus-within .frame__media img { transform: scale(1.05); filter: brightness(1.08); }
+/* cards with no preview loop get a slow push-in instead */
+.card:hover .frame:not([data-preview]) .frame__media img {
+  transform: scale(1.1);
+  transition: transform 4s cubic-bezier(.2, .6, .3, 1), filter .7s var(--ease);
+}
 
 /* ---------- Scroll reveal: items rise one after another ---------- */
 .reveal-on .reveal :is(.section-head, .card, .step, .tags li, .small-heading, .frame--soon,
@@ -891,4 +976,5 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .card:hover .frame__media img, .card:focus-within .frame__media img { transform: none; }
   .progress { display: none; }
   .lightbox[open] { animation: none; }
+  .mobile-cta { transition: none; }
 }

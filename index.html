@@ -138,6 +138,19 @@
     -->
   </section>
 
+  <!-- TODO: "Worked with" strip. Switch on only once you're happy to name these clients publicly.
+  <section class="clients container" aria-label="Clients">
+    <p class="clients__label">Worked with</p>
+    <ul class="clients__list">
+      <li>Investor Partner Group</li>
+      <li>Hireaman Marketing Agency</li>
+      <li>Bannstudio</li>
+      <li>Suvarna</li>
+      <li>Bapuna</li>
+    </ul>
+  </section>
+  -->
+
   <!-- EDIT: 01 selected long-form work -->
   <section class="section container reveal" id="work" aria-labelledby="work-title">
     <div class="section-head">
@@ -147,7 +160,7 @@
 
     <div class="longform">
       <article class="card card--long">
-        <div class="frame" style="--ratio: 16/9">
+        <div class="frame" data-preview="assets/previews/ECFiagJb5JA.mp4" style="--ratio: 16/9">
           <div class="frame__media">
             <span class="frame__fallback" aria-hidden="true">Family trusts explainer</span>
             <img src="assets/thumbs/ECFiagJb5JA.webp" srcset="assets/thumbs/ECFiagJb5JA-640.webp 640w, assets/thumbs/ECFiagJb5JA.webp 1280w" sizes="(min-width: 1024px) 720px, 100vw" alt="Thumbnail for Family trusts explainer" width="1280" height="720" decoding="async" onerror="this.hidden=true">
@@ -168,7 +181,7 @@
       </article>
 
       <article class="card card--long">
-        <div class="frame" style="--ratio: 16/9">
+        <div class="frame" data-preview="assets/previews/JlLtHgiyf8M.mp4" style="--ratio: 16/9">
           <div class="frame__media">
             <span class="frame__fallback" aria-hidden="true">They bought the dip</span>
             <img src="assets/thumbs/JlLtHgiyf8M.webp" srcset="assets/thumbs/JlLtHgiyf8M-640.webp 640w, assets/thumbs/JlLtHgiyf8M.webp 1280w" sizes="(min-width: 1024px) 720px, 100vw" alt="Thumbnail for They bought the dip" width="1280" height="720" loading="lazy" decoding="async" onerror="this.hidden=true">
@@ -189,7 +202,7 @@
       </article>
 
       <article class="card card--long">
-        <div class="frame" style="--ratio: 16/9">
+        <div class="frame" data-preview="assets/previews/mf7Z2iHUuA0.mp4" style="--ratio: 16/9">
           <div class="frame__media">
             <span class="frame__fallback" aria-hidden="true">Interest rates explained</span>
             <img src="assets/thumbs/mf7Z2iHUuA0.webp" srcset="assets/thumbs/mf7Z2iHUuA0-640.webp 640w, assets/thumbs/mf7Z2iHUuA0.webp 1280w" sizes="(min-width: 1024px) 720px, 100vw" alt="Thumbnail for Interest rates explained" width="1280" height="720" loading="lazy" decoding="async" onerror="this.hidden=true">
@@ -221,7 +234,7 @@
 
     <div class="grid grid--shorts">
       <article class="card">
-        <div class="frame" style="--ratio: 9/16">
+        <div class="frame" data-preview="assets/previews/1226500902.mp4" style="--ratio: 9/16">
           <div class="frame__media">
             <span class="frame__fallback" aria-hidden="true">The Messed-Up Adventures of Jim Chalmers</span>
             <img src="assets/thumbs/1226500902.webp" srcset="assets/thumbs/1226500902-320.webp 320w, assets/thumbs/1226500902.webp 540w" sizes="(min-width: 1100px) 220px, (min-width: 768px) 30vw, 46vw" alt="Thumbnail for The Messed-Up Adventures of Jim Chalmers" width="540" height="960" loading="lazy" decoding="async" onerror="this.hidden=true">
@@ -252,7 +265,7 @@
 
       <!-- TODO: swap data-id (and the thumbnail) for the re-captioned Rentvesting version when it's ready -->
       <article class="card">
-        <div class="frame" style="--ratio: 9/16">
+        <div class="frame" data-preview="assets/previews/1226500903.mp4" style="--ratio: 9/16">
           <div class="frame__media">
             <span class="frame__fallback" aria-hidden="true">Sydney housing: rentvesting</span>
             <img src="assets/thumbs/1226500903.webp" srcset="assets/thumbs/1226500903-320.webp 320w, assets/thumbs/1226500903.webp 540w" sizes="(min-width: 1100px) 220px, (min-width: 768px) 30vw, 46vw" alt="Thumbnail for Sydney housing: rentvesting" width="540" height="960" loading="lazy" decoding="async" onerror="this.hidden=true">
@@ -284,7 +297,7 @@
       </article>
 
       <article class="card">
-        <div class="frame" style="--ratio: 9/16">
+        <div class="frame" data-preview="assets/previews/1144280219.mp4" style="--ratio: 9/16">
           <div class="frame__media">
             <span class="frame__fallback" aria-hidden="true">Founder conversation (Rajan × Praveen)</span>
             <img src="assets/thumbs/1144280219.webp" srcset="assets/thumbs/1144280219-320.webp 320w, assets/thumbs/1144280219.webp 540w" sizes="(min-width: 1100px) 220px, (min-width: 768px) 30vw, 46vw" alt="Thumbnail for Founder conversation (Rajan × Praveen)" width="540" height="960" loading="lazy" decoding="async" onerror="this.hidden=true">
@@ -473,7 +486,7 @@
   </section>
 </main>
 
-<!-- Pop-up player: every video button marked data-lightbox opens here -->
+<!-- Pop-up player: every video button marked data-lightbox opens here (with Previous / Next) -->
 <dialog class="lightbox" aria-label="Video player">
   <div class="lightbox__bar">
     <p class="lightbox__title"></p>
@@ -481,7 +494,21 @@
     <button class="lightbox__btn lightbox__close" type="button" aria-label="Close video">Close</button>
   </div>
   <div class="lightbox__frame"></div>
+  <div class="lightbox__nav">
+    <button class="lightbox__btn lightbox__prev" type="button" aria-label="Previous video">← Previous</button>
+    <span class="lightbox__count" aria-live="polite"></span>
+    <button class="lightbox__btn lightbox__next" type="button" aria-label="Next video">Next →</button>
+  </div>
 </dialog>
+
+<!-- Desktop: a "Play" label that follows the cursor over videos -->
+<div class="cursor-label" aria-hidden="true">Play</div>
+
+<!-- Phones: contact buttons that stay at the bottom of the screen -->
+<nav class="mobile-cta" aria-label="Quick contact">
+  <a class="btn btn--accent" href="mailto:editorsujalk@gmail.com">Email me</a>
+  <a class="btn" href="assets/Sujal_Kushwah_Video_Editor.pdf" target="_blank" rel="noopener">Resume</a>
+</nav>
 
 <footer class="site-footer">
   <div class="container">
