@@ -598,12 +598,17 @@ a { color: inherit; }
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--muted);
+  color: var(--text);              /* off-white on near-black: about 17:1 contrast */
   font-size: 1.05rem;
-  text-decoration: none;
-  transition: color .2s;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color .2s;
 }
-.contact__links a:hover { color: var(--text); }
+.contact__links a:hover,
+.contact__links a:focus-visible { text-decoration-color: var(--accent); }
 
 /* ---------- Footer ---------- */
 .site-footer {
