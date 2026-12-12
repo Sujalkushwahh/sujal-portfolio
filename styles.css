@@ -177,8 +177,10 @@ a { color: inherit; }
 /* ---------- Hero ---------- */
 .hero {
   padding-top: clamp(48px, 10vw, 120px);
-  padding-bottom: clamp(56px, 10vw, 120px);
+  padding-bottom: clamp(16px, 3vw, 40px);
 }
+/* the first section sits closer to the hero */
+#work.section { padding-top: clamp(40px, 5vw, 72px); }
 .eyebrow, .section-num {
   color: var(--muted);
   font-size: 0.8rem;
