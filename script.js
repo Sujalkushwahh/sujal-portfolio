@@ -1,11 +1,12 @@
 /* ==========================================================
    Sujal Kushwah — portfolio behaviour
    All page text lives in index.html (look for "EDIT:").
-   This file only does three small jobs:
+   This file only does four small jobs:
      1. Swaps a thumbnail for the real player when Play is clicked
         (so no video player loads until someone asks for it).
      2. Copies the email address to the clipboard.
-     3. Fades sections in on scroll (skipped for reduced motion).
+     3. Fades section items in on scroll (skipped for reduced motion).
+     4. Runs the timecode on the hero's editing timeline.
    ========================================================== */
 
 (function () {
@@ -114,6 +115,15 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduceMotion && "IntersectionObserver" in window) {
     var sections = document.querySelectorAll(".reveal");
+
+    // Number the items in each section so they rise one after another.
+    var ITEMS = ".section-num, .section-head, .card, .step, .small-heading, .tags li, .frame--soon, " +
+      ".about__text, .about__facts, .contact__title, .contact__email, .contact__links";
+    sections.forEach(function (section) {
+      section.querySelectorAll(ITEMS).forEach(function (el, i) {
+        el.style.setProperty("--i", Math.min(i, 8));
+      });
+    });
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) {
@@ -129,5 +139,27 @@
       observer.observe(el);
     });
     document.documentElement.classList.add("reveal-on");
+  }
+
+  /* ---------- 4. Timecode that follows the timeline playhead ---------- */
+  var tc = document.querySelector(".timeline__tc");
+  var head = document.querySelector(".playhead");
+  if (tc && head && !reduceMotion && head.getAnimations) {
+    var LOOP_SECONDS = 12, FPS = 25, visible = true, last = "";
+    var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(head);
+    }
+    var tick = function () {
+      if (visible) {
+        var anim = head.getAnimations()[0];
+        var ms = anim && anim.currentTime != null ? anim.currentTime % (LOOP_SECONDS * 1000) : 0;
+        var total = Math.floor(ms / 1000 * FPS);
+        var text = "00:00:" + pad(Math.floor(total / FPS)) + ":" + pad(total % FPS);
+        if (text !== last) { tc.textContent = text; last = text; }
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
   }
 })();

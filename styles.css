@@ -194,11 +194,13 @@ a { color: inherit; }
   line-height: .92;
   letter-spacing: -0.02em;
 }
-.hero__title em {
+.hero__title .line {
   display: block;
-  font-style: italic;
-  color: var(--accent);
+  overflow: hidden;
+  padding-bottom: .06em;   /* room for descenders inside the mask */
 }
+.hero__title .line__inner { display: inline-block; }
+.line--accent { font-style: italic; color: var(--accent); }
 .hero__lead {
   margin-top: 28px;
   max-width: 30ch;
@@ -609,13 +611,6 @@ a { color: inherit; }
   font-size: 0.875rem;
 }
 
-/* ---------- Scroll reveal (added by script.js only when motion is allowed) ---------- */
-.reveal-on .reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity .8s var(--ease), transform .8s var(--ease);
-}
-.reveal-on .reveal.is-visible { opacity: 1; transform: none; }
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -659,4 +654,173 @@ a { color: inherit; }
   .hero__stack:hover img:nth-child(1) { transform: translate(-50%, -50%) translateX(-140px) rotate(-12deg) scale(.88); }
   .hero__stack:hover img:nth-child(2) { transform: translate(-50%, -50%) translateX(140px) rotate(12deg) scale(.88); }
   .hero__stack:hover img:nth-child(3) { transform: translate(-50%, -50%) translateY(-6px); }
+}
+
+/* ==========================================================
+   ANIMATIONS
+   Everything below is switched off for visitors who ask for
+   reduced motion (see the block at the very end).
+   ========================================================== */
+
+/* ---------- Hero intro: lines rise out of a mask, the rest fades up ---------- */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes line-in {
+  from { transform: translateY(105%); }
+  to { transform: none; }
+}
+.intro { animation: rise-in .7s var(--ease) both; animation-delay: var(--d, 0s); }
+/* the main line stays visible from the first frame (keeps the page fast); it only slides */
+@keyframes slide-in { from { transform: translateY(14px); } to { transform: none; } }
+.intro--solid { animation-name: slide-in; }
+.hero__title .line__inner { animation: line-in .9s var(--ease) both; animation-delay: var(--d, 0s); }
+
+/* a single light sweep across "Video Editor" */
+@keyframes shine {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+.line--accent .line__inner {
+  background: linear-gradient(100deg, var(--accent) 40%, #f6ffdc 50%, var(--accent) 60%) 0 0 / 250% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: line-in .9s var(--ease) both, shine 1.6s ease-in-out 1.1s both;
+  animation-delay: var(--d, 0s), 1.1s;
+}
+
+/* ---------- Editing timeline with a moving playhead ---------- */
+.timeline {
+  overflow: hidden;
+  margin-top: 40px;
+  max-width: 560px;
+  padding: 12px 14px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(20, 20, 22, .7);
+  font-size: 0.7rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.timeline__head { display: flex; justify-content: space-between; margin-bottom: 10px; }
+.timeline__tc { color: var(--accent); font-variant-numeric: tabular-nums; letter-spacing: .06em; }
+.timeline__tracks { position: relative; display: grid; gap: 5px; padding-left: 26px; }
+.track { position: relative; height: 14px; }
+.track--audio { height: 18px; }
+.track__label { position: absolute; left: -26px; top: 50%; transform: translateY(-50%); font-size: 0.6rem; }
+.clip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--x);
+  width: var(--w);
+  border-radius: 3px;
+  background: #34343a;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+}
+.clip--gfx { background: rgba(198, 255, 61, .22); box-shadow: inset 0 0 0 1px rgba(198, 255, 61, .35); }
+.clip--audio {
+  background:
+    repeating-linear-gradient(90deg, rgba(198, 255, 61, .45) 0 2px, transparent 2px 4px) center / 100% 60% no-repeat,
+    #1d2414;
+}
+.playhead {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: 26px;
+  right: 0;
+  pointer-events: none;
+  animation: scrub 12s linear infinite;
+}
+.playhead span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(198, 255, 61, .7);
+}
+.playhead span::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -4px;
+  border: 5px solid transparent;
+  border-top: 6px solid var(--accent);
+}
+@keyframes scrub {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+/* ---------- Floating thumbnail fan ---------- */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@media (min-width: 1100px) {
+  .hero__stack { animation: rise-in 1s var(--ease) .5s both, float 7s ease-in-out 1.5s infinite; }
+}
+
+/* ---------- Thumbnail zoom on hover ---------- */
+.frame__media img { transition: transform .7s var(--ease), filter .7s var(--ease); }
+.card:hover .frame__media img,
+.card:focus-within .frame__media img { transform: scale(1.05); filter: brightness(1.08); }
+
+/* ---------- Scroll reveal: items rise one after another ---------- */
+.reveal-on .reveal :is(.section-head, .card, .step, .tags li, .small-heading, .frame--soon,
+  .about__text, .about__facts, .section-num, .contact__title, .contact__email, .contact__links) {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity .7s var(--ease), transform .8s var(--ease);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.reveal-on .reveal.is-visible :is(.section-head, .card, .step, .tags li, .small-heading, .frame--soon,
+  .about__text, .about__facts, .section-num, .contact__title, .contact__email, .contact__links) {
+  opacity: 1;
+  transform: none;
+}
+/* AI workflow: the connectors draw in after their step appears */
+.reveal-on #ai-workflow .step:not(:last-child)::after {
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform .5s var(--ease) calc(var(--i, 0) * 90ms + .45s);
+}
+@media (min-width: 900px) {
+  .reveal-on #ai-workflow .step:not(:last-child)::after { transform: scaleX(0); transform-origin: left; }
+}
+.reveal-on #ai-workflow.is-visible .step:not(:last-child)::after { transform: none; }
+
+/* ---------- Reading progress bar (browsers that support scroll-linked animation) ---------- */
+.progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .progress {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 60;
+    background: var(--accent);
+    transform-origin: 0 50%;
+    animation: progress linear both;
+    animation-timeline: scroll(root);
+  }
+  @keyframes progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}
+
+/* ---------- Reduced motion: everything still, nothing hidden ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .intro, .hero__title .line__inner, .line--accent .line__inner, .hero__stack, .playhead { animation: none !important; }
+  .card:hover .frame__media img, .card:focus-within .frame__media img { transform: none; }
+  .progress { display: none; }
 }

@@ -67,6 +67,7 @@
   ================================================================
 -->
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
 
 <!-- EDIT: top bar -->
 <header class="site-header">
@@ -90,15 +91,29 @@
   <!-- EDIT: hero -->
   <section class="hero container" id="top" aria-labelledby="hero-title">
     <div class="hero__text">
-    <p class="eyebrow">Sujal Kushwah</p>
-    <h1 id="hero-title" class="hero__title">AI-Native <em>Video&nbsp;Editor</em></h1>
-    <p class="hero__lead">I turn founders, experts and podcasts into long-form stories and shorts, and use AI to ship faster.</p>
-    <p class="hero__support">3 years editing YouTube long-form, shorts and brand motion, including finance explainers for an Australian creator.</p>
-    <p class="status"><span class="status__dot" aria-hidden="true"></span>Immediate joiner · Open to on-site roles in Bengaluru, Mumbai and Gurugram</p>
-    <div class="actions">
+    <p class="eyebrow intro" style="--d: 0s">Sujal Kushwah</p>
+    <h1 id="hero-title" class="hero__title"><span class="line"><span class="line__inner">AI-Native</span></span> <span class="line line--accent"><span class="line__inner" style="--d: .12s">Video&nbsp;Editor</span></span></h1>
+    <p class="hero__lead intro intro--solid" style="--d: .2s">I turn founders, experts and podcasts into long-form stories and shorts, and use AI to ship faster.</p>
+    <p class="hero__support intro" style="--d: .4s">3 years editing YouTube long-form, shorts and brand motion, including finance explainers for an Australian creator.</p>
+    <p class="status intro" style="--d: .5s"><span class="status__dot" aria-hidden="true"></span>Immediate joiner · Open to on-site roles in Bengaluru, Mumbai and Gurugram</p>
+    <div class="actions intro" style="--d: .6s">
       <a class="btn btn--accent" href="mailto:editorsujalk@gmail.com">Email me</a>
       <a class="btn" href="assets/Sujal_Kushwah_Video_Editor.pdf" download>Download resume</a>
       <a class="btn" href="https://www.linkedin.com/in/sujal-kushwah" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+
+    <!-- Decorative editing timeline with a moving playhead (hidden from screen readers) -->
+    <div class="timeline intro" style="--d: .75s" aria-hidden="true">
+      <div class="timeline__head">
+        <span>Sequence 01</span>
+        <span class="timeline__tc">00:00:00:00</span>
+      </div>
+      <div class="timeline__tracks">
+        <div class="track"><span class="track__label">V2</span><span class="clip clip--gfx" style="--x: 8%; --w: 14%"></span><span class="clip clip--gfx" style="--x: 41%; --w: 10%"></span><span class="clip clip--gfx" style="--x: 72%; --w: 16%"></span></div>
+        <div class="track"><span class="track__label">V1</span><span class="clip" style="--x: 0%; --w: 23%"></span><span class="clip" style="--x: 23.6%; --w: 17%"></span><span class="clip" style="--x: 41.2%; --w: 27%"></span><span class="clip" style="--x: 68.8%; --w: 31.2%"></span></div>
+        <div class="track track--audio"><span class="track__label">A1</span><span class="clip clip--audio" style="--x: 0%; --w: 100%"></span></div>
+        <div class="playhead"><span></span></div>
+      </div>
     </div>
     </div>
 
