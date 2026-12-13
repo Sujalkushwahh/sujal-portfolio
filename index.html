@@ -266,15 +266,14 @@
         </div>
       </article>
 
-      <!-- TODO: swap for the vertical podcast cut when it's ready (then remove "frame--letterbox" and use a 540×960 thumbnail) -->
+      <!-- 9:16 card preview = the 16:9 video over a blurred fill; the pop-up still plays the 16:9 YouTube video (data-ratio) -->
       <article class="card">
-        <div class="frame frame--letterbox" data-preview="assets/previews/tNoABkMUIWg.mp4" style="--ratio: 9/16">
-          <img class="frame__backdrop" src="assets/thumbs/tNoABkMUIWg-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async" onerror="this.hidden=true">
+        <div class="frame" data-preview="assets/previews/tNoABkMUIWg-9x16.mp4" style="--ratio: 9/16">
           <div class="frame__media">
             <span class="frame__fallback" aria-hidden="true">Founder podcast intro</span>
-            <img src="assets/thumbs/tNoABkMUIWg-640.webp" alt="Thumbnail for Founder podcast intro" width="640" height="360" loading="lazy" decoding="async" onerror="this.hidden=true">
+            <img src="assets/thumbs/tNoABkMUIWg-9x16.webp" srcset="assets/thumbs/tNoABkMUIWg-9x16-320.webp 320w, assets/thumbs/tNoABkMUIWg-9x16.webp 540w" sizes="(min-width: 1100px) 220px, (min-width: 768px) 30vw, 46vw" alt="Thumbnail for Founder podcast intro" width="540" height="960" loading="lazy" decoding="async" onerror="this.hidden=true">
           </div>
-          <button class="play" type="button" data-lightbox data-platform="youtube" data-id="tNoABkMUIWg" data-title="Founder podcast intro" aria-label="Play video: Founder podcast intro, 48 seconds"><span class="play__icon" aria-hidden="true"></span></button>
+          <button class="play" type="button" data-lightbox data-ratio="16/9" data-platform="youtube" data-id="tNoABkMUIWg" data-title="Founder podcast intro" aria-label="Play video: Founder podcast intro, 48 seconds"><span class="play__icon" aria-hidden="true"></span></button>
         </div>
         <div class="card__body">
           <p class="tag">Podcast intro · 16:9 · 0:48</p>

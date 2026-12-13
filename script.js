@@ -75,7 +75,8 @@
   function ratioOf(button) {
     var frame = button.closest(".frame");
     if (frame.classList.contains("frame--letterbox")) return [16, 9];
-    var m = (frame.style.getPropertyValue("--ratio") || "9/16").match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/);
+    // data-ratio on the button: the full video's shape when it differs from the card's
+    var m = (button.dataset.ratio || frame.style.getPropertyValue("--ratio") || "9/16").match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/);
     return m ? [parseFloat(m[1]), parseFloat(m[2])] : [9, 16];
   }
 
