@@ -23,7 +23,7 @@
     }
     if (platform === "vimeo") {
       return "https://player.vimeo.com/video/" + encodeURIComponent(id) +
-        "?autoplay=1&dnt=1&title=0&byline=0&portrait=0";
+        "?autoplay=1&dnt=1&title=0&byline=0&portrait=0&quality=1080p";
     }
     return null;
   }
@@ -254,7 +254,8 @@
       v.muted = true; v.loop = true; v.playsInline = true;
       v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true");
       v.preload = "auto";
-      v.src = frame.dataset.preview;
+      // Full HD on laptops/desktops, 720p on phones (smaller screen, less data).
+      v.src = frame.dataset.preview.replace(/\.mp4$/, fineHover ? "-1080.mp4" : "-720.mp4");
       v.addEventListener("playing", function () { if (v.dataset.want === "1") frame.classList.add("is-previewing"); });
       media.appendChild(v);
     }
