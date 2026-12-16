@@ -1036,3 +1036,9 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .tag { text-shadow: 0 0 14px rgba(198, 255, 61, .35); }
 .timeline__tc { text-shadow: 0 0 10px rgba(198, 255, 61, .55); }
 .contact__email a:hover, .contact__email a:focus-visible { text-shadow: 0 0 28px rgba(198, 255, 61, .45); }
+/* Paid ads: three 9:16 cards */
+.grid--ads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 768px) { .grid--ads { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 980px; } }
+
+/* Two ad cards for now: keep them a sensible size */
+@media (min-width: 768px) { .grid--ads { max-width: 660px; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
