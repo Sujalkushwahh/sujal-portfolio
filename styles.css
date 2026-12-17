@@ -253,15 +253,14 @@ a { color: inherit; }
 }
 .hero__reel { margin-top: 48px; max-width: 900px; }
 .hero__reel-tag { margin-top: 12px; }
-/* Showreel heading: cinematic serif with a soft lime glow */
+/* Showreel heading: same type as section headings, with a soft lime glow */
 .reel-title {
-  margin: 0 0 18px;
-  font-family: "Cinzel", "Trajan Pro", Georgia, serif;
-  font-weight: 600;
-  font-size: clamp(2rem, 5.2vw, 3.6rem);
+  margin: 0 0 clamp(20px, 3vw, 32px);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 7vw, 4.5rem);
   line-height: 1;
-  letter-spacing: .32em;
-  text-transform: uppercase;
+  letter-spacing: -0.028em;
   color: #fbfff0;
   text-shadow: 0 0 6px rgba(198, 255, 61, .55), 0 0 18px rgba(198, 255, 61, .35), 0 0 42px rgba(198, 255, 61, .22);
   animation: reel-glow 4s ease-in-out infinite;
