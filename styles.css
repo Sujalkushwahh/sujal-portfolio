@@ -253,6 +253,24 @@ a { color: inherit; }
 }
 .hero__reel { margin-top: 48px; max-width: 900px; }
 .hero__reel-tag { margin-top: 12px; }
+/* Showreel heading: cinematic serif with a soft lime glow */
+.reel-title {
+  margin: 0 0 18px;
+  font-family: "Cinzel", "Trajan Pro", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(2rem, 5.2vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: #fbfff0;
+  text-shadow: 0 0 6px rgba(198, 255, 61, .55), 0 0 18px rgba(198, 255, 61, .35), 0 0 42px rgba(198, 255, 61, .22);
+  animation: reel-glow 4s ease-in-out infinite;
+}
+@keyframes reel-glow {
+  0%, 100% { text-shadow: 0 0 6px rgba(198, 255, 61, .55), 0 0 18px rgba(198, 255, 61, .35), 0 0 42px rgba(198, 255, 61, .22); }
+  50%      { text-shadow: 0 0 8px rgba(198, 255, 61, .75), 0 0 26px rgba(198, 255, 61, .5), 0 0 64px rgba(198, 255, 61, .32); }
+}
+@media (prefers-reduced-motion: reduce) { .reel-title { animation: none; } }
 @media (min-width: 1100px) { .hero__reel { grid-column: 1 / -1; } }
 
 /* ---------- Sections ---------- */
