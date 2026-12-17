@@ -252,6 +252,8 @@ a { color: inherit; }
   margin-top: 32px;
 }
 .hero__reel { margin-top: 48px; max-width: 900px; }
+.hero__reel-tag { margin-top: 12px; }
+@media (min-width: 1100px) { .hero__reel { grid-column: 1 / -1; } }
 
 /* ---------- Sections ---------- */
 .section {
